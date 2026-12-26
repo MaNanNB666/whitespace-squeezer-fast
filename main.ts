@@ -6,6 +6,7 @@
 // removed, and every other byte (UTF-8 text, BOM, Unicode spaces) is
 // copied exactly. One pass over the bytes, no regular expressions, so a
 // run of 200,000 blanks costs the same per byte as any other text.
+// The output buffer is input-sized; `written` marks the live prefix.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const name = readdirSync('/input')[0];
